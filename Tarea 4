@@ -1,0 +1,54 @@
+# Nombre: Juan Esteban Torres Mejia 
+#Grupo:213022_850
+#programa:Fundamentos de la Programacion
+
+# Problema 4: Video teca
+
+TITULO = 0
+ANIO = 1
+CALIFICACION = 2
+GENERO = 3
+
+
+def crear_catalogo():
+    """Retorna la matriz del catálogo: [Título, Año, Calificación (1-10), Género]."""
+    return [
+        ["Inception", 2010, 9, "Ciencia ficción"],
+        ["Interstellar", 2014, 9, "Ciencia ficción"],
+        ["Parasite", 2019, 9, "Thriller"],
+        ["Joker", 2019, 8, "Drama"],
+        ["Cars 2", 2011, 6, "Animación"],
+        ["Dune", 2021, 8, "Ciencia ficción"],
+        ["Oppenheimer", 2023, 9, "Drama"],
+        ["The Room", 2003, 4, "Drama"],
+        ["Coco", 2017, 8, "Animación"],
+    ]
+
+
+def contar_titulos(catalogo, umbral_calificacion, anio_limite):
+    """
+    Cuenta los títulos con calificación >= umbral_calificacion
+    Y año de lanzamiento >= anio_limite (ambos criterios a la vez).
+    """
+    contador = 0
+    for pelicula in catalogo:
+        if pelicula[CALIFICACION] >= umbral_calificacion and pelicula[ANIO] >= anio_limite:
+            contador += 1
+    return contador
+
+
+def main():
+    catalogo = crear_catalogo()
+
+    # Criterios definidos
+    umbral_calificacion = 8
+    anio_limite = 2015
+
+    total = contar_titulos(catalogo, umbral_calificacion, anio_limite)
+
+    print(f"Criterios: calificación >= {umbral_calificacion} y año >= {anio_limite}")
+    print(f"Total de títulos que cumplen ambos criterios: {total}")
+
+
+if __name__ == "__main__":
+    main()
